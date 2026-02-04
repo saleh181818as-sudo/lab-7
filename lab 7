@@ -1,0 +1,27 @@
+import pandas as pd
+
+a = pd.DataFrame({
+    "age": [25, None, 40, 33],
+    "city": ["NY", "SF", None, "NY"],})
+b = pd.DataFrame({"age": [None, 50],"city": ["SF", None],})
+
+def c(d, e, f):
+    return {"g": {x: d[x].median() for x in e},"h": {x: d[x].mode(dropna=True)[0] for x in f},}
+def i(j, k, l=True):
+    m = j.copy()
+    for n, o in k["g"].items():
+        if l:
+            m[n + "_missing"] = m[n].isna().astype(int)
+        m[n] = m[n].fillna(o)
+    for n, o in k["h"].items():
+        if l:
+            m[n + "_missing"] = m[n].isna().astype(int)
+        m[n] = m[n].fillna(o)
+    return m
+p = ["age"]
+q = ["city"]
+r = c(a, p, q)
+s = i(a, r, l=False)
+t = i(b, r, l=False)
+u = i(a, r, l=True)
+v = i(b, r, l=True)
